@@ -1,0 +1,19 @@
+
+# Mac
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Backups
+*.bak
+*.bak2
+*.bak_cleanup
+
+# Node
+node_modules/
+npm-debug.log
+
+# Environment
+.env
