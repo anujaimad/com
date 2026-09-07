@@ -1270,7 +1270,7 @@
                                                                                 className:
                                                                                     "text-base font-medium text-muted-foreground",
                                                                                 children:
-                                                                                    " Developer ∘ Designer ∘ Founder ",
+                                                                                    " Developer ∘ Designer ",
                                                                             }),
                                                                         ],
                                                                     }),
@@ -1312,7 +1312,7 @@
                                                                 className:
                                                                     "hidden sm:inline text-sm sm:text-base",
                                                                 children:
-                                                                    "Growing up, I spent hours playing Street Fighter, Donkey Kong, and Super Mario in a Super Nintendo with my dad, and somewhere between levels, I developed high expectations for how interactions should feel. ",
+                                                                    "Growing up, I spent hours playing Street Fighter, Donkey Kong, and Super Mario in a Super Nintendo, and somewhere between levels, I developed high expectations for how interactions should feel. ",
                                                             }),
                                                             (0, a.jsx)("p", {
                                                                 className:
@@ -1475,7 +1475,7 @@
                                                                                     (0, a.jsx)("span", {
                                                                                         className:
                                                                                             "text-sm text-muted-foreground",
-                                                                                        children: " SICT Campus ",
+                                                                                        children: " SITC Campus ",
                                                                                     }),
                                                                                 ],
                                                                             }),
@@ -1483,7 +1483,7 @@
                                                                                 variant: "secondary",
                                                                                 className:
                                                                                     "tabular text-xs font-normal text-muted-foreground w-fit",
-                                                                                children: "2023 - 2024",
+                                                                                children: "2024",
                                                                             }),
                                                                         ],
                                                                     }),
@@ -1596,7 +1596,7 @@
                                                                                 variant: "secondary",
                                                                                 className:
                                                                                     "tabular text-xs font-normal text-muted-foreground w-fit",
-                                                                                children: "2023",
+                                                                                children: "2022",
                                                                             }),
                                                                         ],
                                                                     }),
@@ -1775,7 +1775,7 @@
                                                                                 variant: "secondary",
                                                                                 className:
                                                                                     "shrink-0 tabular text-xs font-normal text-muted-foreground ",
-                                                                                children: "2023 - 2024",
+                                                                                children: "2023 - 2026",
                                                                             }),
                                                                         ],
                                                                     }),
@@ -2017,9 +2017,9 @@
                                             children: (0, a.jsx)(R, {
                                                 width: 360,
                                                 height: 360,
-                                                children: (0, a.jsxs)(o(), {
+                                                children: (0, a.jsxs)("div", {
                                                     onPointerDown: (e) => e.stopPropagation(),
-                                                    href: "/chess",
+                                                    
                                                     className:
                                                         "group relative w-full h-full rounded-lg bg-black flex flex-col gap-4 items-center justify-center overflow-hidden",
                                                     children: [
@@ -2188,11 +2188,11 @@
                                                 "select-none w-fit h-fit relative col-start-3 row-start-6 rotate-[-18deg] [perspective:600px]",
                                             children: (0, a.jsx)(d, {
                                                 href: "/book1.jpg",
-                                                imageUrl: "images/image_14.jpg",
+                                                imageUrl: "images/image_44.jpg",
                                                 width: 143,
                                                 height: 198,
                                                 backCoverColor: "bg-[#485556]",
-                                                title: "NieR: Art",
+                                                title: "Wind Blown Kiri",
                                             }),
                                         }),
                                         (0, a.jsx)("div", {
@@ -2275,9 +2275,9 @@
                                             className:
                                                 "select-none w-fit h-fit relative col-start-7 row-start-7 rotate-[8deg] left-[240px] bottom-[120px]",
                                             children: (0, a.jsx)(A.Y, {
-                                                albumCover: "images/image_9.png",
-                                                albumTitle: "Silk Sonic",
-                                                artist: "Bruno Mars & Anderson .Paak",
+                                                albumCover: "images/image_89.png",
+                                                albumTitle: "Malak Nidi",
+                                                artist: "Senanga Dissanayake & WAYO",
                                                 musicFile: "about-me/songs/door-open.mp3",
                                                 size: "md",
                                             }),
@@ -2368,7 +2368,7 @@
                     k = p === N,
                     [C, { stop: E }] = (0, n.A)(y ? f : "", {
                         volume: j,
-                        soundEnabled: y,
+                        soundEnabled: y, html5: !0,
                         onend: () => {
                             (v(null), b(null), w(null));
                         },
