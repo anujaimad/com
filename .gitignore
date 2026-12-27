@@ -17,3 +17,9 @@ npm-debug.log
 
 # Environment
 .env
+
+# Original project files (large, and MyLearn contains an API key): never publish
+/Projects/
+
+# Full-size originals; the site uses the light copies in images/small
+/images/Image*project.*

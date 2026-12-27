@@ -1,3 +1,9 @@
+/*!
+ * Copyright (c) 2026 Imad(TM) (Anuja Imad). All rights reserved.
+ * The design, content, images, videos and code of this website belong entirely to Imad(TM).
+ * No part of it may be copied, downloaded, republished, modified or reused without written permission.
+ * Third-party libraries, and artwork or music by others, remain the property of their owners.
+ */
 @font-face {
     font-family: Sohne;
     src: url(../fonts/f23ae4ea80dd6e4b-s.p.woff2) format("woff2");
@@ -3234,11 +3240,6 @@ body.no-scroll {
     opacity: 1
 }
 
-@media (hover:none) {
-    .audio-toggle-button {
-        display: none
-    }
-}
 
 code[data-line-numbers] {
     counter-reset: line
@@ -3915,3 +3916,11 @@ code[data-theme] span {
     outline: 2px solid transparent;
     outline-offset: 2px
 }
+.drag-hint { display: none }
+html[data-hint] .drag-hint { display: flex }
+
+img, video, canvas, svg { -webkit-user-drag: none; -webkit-touch-callout: none }
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none }
+html[data-shield] body > *, html[data-shield] dialog { filter: blur(26px) !important }
+@media print { html, body { display: none !important } }
+@media (max-width: 860px) { .orchestration.grid > .orchestration { translate: var(--home-side, 0px) var(--home-shift, 0px); scale: var(--home-scale, 1) } .orchestration.grid > .orchestration .tabular { white-space: nowrap } }

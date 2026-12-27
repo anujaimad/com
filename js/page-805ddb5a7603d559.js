@@ -1,3 +1,9 @@
+/*!
+ * Copyright (c) 2026 Imad(TM) (Anuja Imad). All rights reserved.
+ * The design, content, images, videos and code of this website belong entirely to Imad(TM).
+ * No part of it may be copied, downloaded, republished, modified or reused without written permission.
+ * Third-party libraries, and artwork or music by others, remain the property of their owners.
+ */
 (self.webpackChunk_N_E = self.webpackChunk_N_E || []).push([
     [8974],
     {
@@ -1037,7 +1043,7 @@
                         ((s.onload = () => {
                             t.drawImage(s, 0, 0, e.width, e.height);
                         }),
-                            (s.src = "/about-me/chess-avatar/chess-cover.png"));
+                            (s.src = "images/chess-poster.svg"));
                     }
                 }, []),
                     (0, l.useEffect)(() => {
@@ -1049,7 +1055,9 @@
                                         ? void 0
                                         : e.getContext("2d", { willReadFrequently: !0 });
                             if (e && t) {
-                                let s = t.getImageData(0, 0, e.width, e.height).data,
+                                let s;
+                                try { s = t.getImageData(0, 0, e.width, e.height).data } catch (e) { return }
+                                let
                                     a = s.length / 4,
                                     l = 0;
                                 for (let e = 3; e < s.length; e += 4) 0 === s[e] && l++;
@@ -1121,7 +1129,7 @@
                     style: {
                         width: t,
                         height: s,
-                        cursor: "url('/about-me/cursor.svg'), auto",
+                        cursor: "url('images/cursor.svg'), auto",
                     },
                     animate: p,
                     children: [
@@ -1248,7 +1256,7 @@
                                                                 className: "size-12 sm:size-14",
                                                                 children: [
                                                                     (0, a.jsx)(n.BK, {
-                                                                        src: "./images/Imad.jpeg",
+                                                                        src: "./images/small/Imad.jpg",
                                                                         alt: "Anuja Imad",
                                                                     }),
                                                                     (0, a.jsx)(n.q5, { children: "AI" }),
@@ -1915,7 +1923,7 @@
                                             {
                                                 id: 1,
                                                 unoptimized: !0,
-                                                src: "./images/imad1.jpeg",
+                                                src: "./images/small/imad1.jpg",
                                                 alt: "Profile example",
                                                 className:
                                                     "relative max-w-[100vw] col-start-3 row-start-4 w-fit h-fit col-span-1",
@@ -1926,7 +1934,7 @@
                                             {
                                                 id: 2,
                                                 unoptimized: !0,
-                                                src: "./images/imad3.jpeg",
+                                                src: "./images/small/imad3.jpg",
                                                 alt: "Profile example",
                                                 className:
                                                     "relative max-w-[100vw] col-start-3 row-start-5 w-fit h-fit col-span-1",
@@ -1937,7 +1945,7 @@
                                             {
                                                 id: 3,
                                                 unoptimized: !0,
-                                                src: "./images/imad4.jpeg",
+                                                src: "./images/small/imad4.jpg",
                                                 alt: "Profile example",
                                                 className:
                                                     "relative max-w-[100vw] col-start-6 row-start-4 w-fit h-fit col-span-1",
@@ -1948,7 +1956,7 @@
                                             {
                                                 id: 4,
                                                 unoptimized: !0,
-                                                src: "./images/imad2.jpeg",
+                                                src: "./images/small/imad2.jpg",
                                                 alt: "Profile example",
                                                 className:
                                                     "relative max-w-[100vw] col-start-6 row-start-5 w-fit h-fit col-span-1",

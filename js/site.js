@@ -1,0 +1,119 @@
+/*!
+ * Copyright (c) 2026 Imad(TM) (Anuja Imad). All rights reserved.
+ * The design, content, images, videos and code of this website belong entirely to Imad(TM).
+ * No part of it may be copied, downloaded, republished, modified or reused without written permission.
+ * Third-party libraries, and artwork or music by others, remain the property of their owners.
+ */
+/* Shared by the home page and the Projects page.
+   1. One sound switch for the whole site, remembered between pages.
+   2. "Drag to move" hint: shown only after 5 seconds without moving the page. */
+(function () {
+  "use strict";
+  var root = document.documentElement, on = true, listeners = [];
+  try { on = localStorage.getItem("sound") !== "off"; } catch (e) {}
+
+  function apply() {
+    if (window.Howler) {
+    // audio elements kept ready for the albums on the home page
+    if (window.Howler._html5AudioPool) for (var i = 0; i < 32; i++) window.Howler._html5AudioPool.push(new Audio());
+    window.Howler.mute(!on);
+  }
+    listeners.forEach(function (fn) { fn(on); });
+  }
+  window.SiteSound = {
+    get: function () { return on; },
+    set: function (value) {
+      on = !!value;
+      try { localStorage.setItem("sound", on ? "on" : "off"); } catch (e) {}
+      // leave a moment for the "turn off" sound to be heard
+      if (on) apply(); else setTimeout(function () { if (!on) apply(); }, 180);
+    },
+    onChange: function (fn) { listeners.push(fn); }
+  };
+  if (window.Howler) window.Howler.mute(!on);
+  // another tab changed the switch
+  window.addEventListener("storage", function (e) { if (e.key === "sound") { on = e.newValue !== "off"; apply(); } });
+
+  var timer, down = null;
+  function wait() {
+    root.removeAttribute("data-hint");
+    clearTimeout(timer);
+    timer = setTimeout(function () { root.setAttribute("data-hint", ""); }, 5000);
+  }
+  function overDialog(e) { return e.target && e.target.closest && e.target.closest("dialog"); }
+  window.addEventListener("pointerdown", function (e) { down = overDialog(e) ? null : { x: e.clientX, y: e.clientY }; }, true);
+  window.addEventListener("pointermove", function (e) {
+    if (down && Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y) > 5) wait();
+  }, true);
+  ["pointerup", "pointercancel", "blur"].forEach(function (n) { window.addEventListener(n, function () { down = null; }, true); });
+  window.addEventListener("wheel", function (e) { if (!overDialog(e)) wait(); }, { capture: true, passive: true });
+  window.addEventListener("touchmove", function (e) { if (!overDialog(e)) wait(); }, { capture: true, passive: true });
+  document.addEventListener("scroll", function (e) { if (!overDialog(e)) wait(); }, { capture: true, passive: true });
+  wait();
+})();
+
+/* Content protection. It makes copying hard; no website can fully block a screenshot. */
+(function () {
+  "use strict";
+  var root = document.documentElement, since = 0, HIDE_WHEN_AWAY = true;
+
+  // never run inside someone else's page
+  if (window.top !== window.self) { root.innerHTML = ""; return; }
+
+  function stop(e) { e.preventDefault(); e.stopPropagation(); }
+  ["contextmenu", "dragstart", "selectstart", "copy", "cut"].forEach(function (n) { document.addEventListener(n, stop, true); });
+
+  function hide() { since = Date.now(); root.setAttribute("data-shield", ""); }
+  function show() { root.removeAttribute("data-shield"); }
+
+  document.addEventListener("keydown", function (e) {
+    var k = (e.key || "").toLowerCase(), cmd = e.metaKey || e.ctrlKey;
+    // screenshot keys: Cmd+Shift+3/4/5, Win+Shift+S, Print Screen
+    if ((e.metaKey && e.shiftKey) || k === "printscreen") hide();
+    // save, print, view source, developer tools
+    if ((cmd && !e.shiftKey && !e.altKey && (k === "s" || k === "p" || k === "u")) ||
+        (e.metaKey && e.altKey && /^(Key)?[IJCU]$/.test(e.code)) ||
+        (e.ctrlKey && e.shiftKey && /^Key[IJC]$/.test(e.code)) || k === "f12") stop(e);
+  }, true);
+  document.addEventListener("keyup", function (e) {
+    if ((e.key || "").toLowerCase() !== "printscreen") return;
+    hide();
+    try { navigator.clipboard.writeText(""); } catch (x) {}
+  }, true);
+  document.addEventListener("pointermove", function (e) {
+    if (Date.now() - since > 1500 && !e.metaKey && document.hasFocus()) show();
+  }, true);
+  document.addEventListener("pointerdown", function () { if (Date.now() - since > 600) show(); }, true);
+
+  if (HIDE_WHEN_AWAY) {
+    window.addEventListener("blur", function () {
+      setTimeout(function () { if (!document.activeElement || document.activeElement.tagName !== "IFRAME") hide(); }, 0);
+    });
+    window.addEventListener("focus", show);
+    document.addEventListener("visibilitychange", function () { document.hidden ? hide() : show(); });
+  }
+})();
+
+/* Home page on phones: keep the whole profile card visible above the toolbar. */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  function card() { return document.querySelector(".orchestration.grid > .orchestration"); }
+  function fit() {
+    var c = card();
+    if (!c) return false;
+    root.style.removeProperty("--home-scale"); root.style.removeProperty("--home-shift"); root.style.removeProperty("--home-side");
+    if (window.innerWidth > 860) return true;
+    var board = document.querySelector(".cursor-move"), r = c.getBoundingClientRect();
+    if (board && !/none|matrix\(1, 0, 0, 1, 0, 0\)/.test(getComputedStyle(board).transform)) return true;
+    var top = 16, room = window.innerHeight - top - 92, k = Math.min(1, room / r.height), h = r.height * k;
+    root.style.setProperty("--home-scale", k);
+    root.style.setProperty("--home-shift", Math.round(top + (room - h) / 2 + h / 2 - (r.top + r.height / 2)) + "px");
+    r = c.getBoundingClientRect();
+    root.style.setProperty("--home-side", Math.round(window.innerWidth / 2 - (r.left + r.width / 2)) + "px");
+    return true;
+  }
+  if (document.querySelector("#viewport")) return;
+  var n = 0, t = setInterval(function () { if ((fit() && ++n > 6) || n++ > 60) clearInterval(t); }, 250);
+  window.addEventListener("resize", fit);
+})();
