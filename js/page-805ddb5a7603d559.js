@@ -558,8 +558,8 @@
                                     fill: "none",
                                     xmlns: "http://www.w3.org/2000/svg",
                                     children: (0, a.jsxs)("g", {
-                                        filter: "url(#a)",
                                         children: [
+                                            (0, a.jsx)("path", { d: "M7.5 18 5 5l11 6.5-5.5 1.5-3 5Z", transform: "translate(0 1.5)", stroke: "#000", strokeWidth: 2.5, strokeLinejoin: "round", fill: "#000", opacity: 0.16 }),
                                             (0, a.jsx)("path", {
                                                 d: "M7.5 18 5 5l11 6.5-5.5 1.5-3 5Z",
                                                 fill: "#007FFF",
