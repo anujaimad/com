@@ -305,7 +305,10 @@
     song.setAttribute("aria-pressed", "false");
     song = null;
     music.pause();
+    $("now").classList.remove("on");
+    root.removeAttribute("data-song");
   }
+  $("now-stop").addEventListener("click", stopSong);
   music.addEventListener("ended", stopSong);
   music.addEventListener("error", stopSong);
   document.querySelectorAll(".album").forEach(function (el) {
@@ -319,6 +322,11 @@
       song = el;
       el.classList.add("playing");
       el.setAttribute("aria-pressed", "true");
+      $("now-cover").src = el.querySelector(".sleeve").src;
+      $("now-title").textContent = el.dataset.album;
+      $("now-artist").textContent = el.dataset.artist;
+      $("now").classList.add("on");
+      root.setAttribute("data-song", "");
       music.src = el.dataset.song;
       music.muted = !sound.get();
       music.play().catch(function (e) { if (e.name !== "AbortError") stopSong(); });
