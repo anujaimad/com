@@ -48,6 +48,7 @@ body { margin: 0; overflow: hidden; -webkit-font-smoothing: antialiased; }
 .stats li { cursor: default; }
 .stats b { font-weight: 500; }
 .pointer { position: absolute; right: 70px; top: 104px; pointer-events: none; animation: wander 14s ease-in-out infinite; }
+@keyframes wander-small { 0%,100% { transform: none; } 16% { transform: translate(8px,46px); } 34% { transform: translate(-40px,112px); } 50% { transform: translate(6px,74px); } 66% { transform: translate(-12px,8px); } 82% { transform: translate(-18px,-54px); } 92% { transform: translate(6px,-26px); } }
 @keyframes wander { 0%,100% { transform: none; } 25% { transform: translate(60px,-60px); } 50% { transform: translate(100px,40px); } 75% { transform: translate(-50px,30px); } }
 
 .grid { margin-top: 24px; display: grid; gap: 24px; }
@@ -231,7 +232,7 @@ dialog { margin: auto; }
   .grid { gap: 16px; margin-top: 16px; }
   .row { grid-template-columns: 1fr; gap: 18px; }
   .media.tall { justify-self: start; }
-  .pointer { display: none; }
+  .pointer { right: 26px; top: 118px; z-index: 3; animation: wander-small 14s ease-in-out infinite; }
   .dock-wrap { bottom: calc(16px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 640px) {
