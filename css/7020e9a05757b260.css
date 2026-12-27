@@ -3935,7 +3935,6 @@ html[data-shield] body > *, html[data-shield] dialog { filter: blur(26px) !impor
 .logo-card .logo-solid { -webkit-mask: radial-gradient(circle at var(--lx) var(--ly), transparent calc(var(--lr) - 1px), #000 var(--lr)); mask: radial-gradient(circle at var(--lx) var(--ly), transparent calc(var(--lr) - 1px), #000 var(--lr)) }
 .logo-card .logo-xray { -webkit-mask: radial-gradient(circle at var(--lx) var(--ly), #000 calc(var(--lr) - 1px), transparent var(--lr)); mask: radial-gradient(circle at var(--lx) var(--ly), #000 calc(var(--lr) - 1px), transparent var(--lr)) }
 @media (hover: none) { @keyframes lens { 0%, 100% { --lx: 30%; --ly: 68% } 35% { --lx: 52%; --ly: 36% } 70% { --lx: 66%; --ly: 66% } } .logo-card:not(.lens-on) { --lr: 64px; animation: lens 9s ease-in-out infinite } }
-.imad-mark { position: fixed; left: 7px; top: 50%; z-index: 40; margin: 0; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg); font: 400 10px/12px var(--font-sohne), sans-serif; letter-spacing: .3px; color: rgba(255,255,255,.55); pointer-events: none; user-select: none; -webkit-user-select: none }
-@media (max-width: 640px) { .imad-mark { left: 1px; font-size: 9px; line-height: 11px } }
+.imad-mark { position: absolute; left: calc(50% - 612px); top: calc(50% - 14px); margin: 0; font: 400 12px/16px var(--font-sohne), sans-serif; letter-spacing: .2px; white-space: nowrap; color: rgba(255,255,255,.62); pointer-events: none; user-select: none; -webkit-user-select: none }
 @media (prefers-reduced-motion: reduce) { .scrolling-text-top, .scrolling-text-bottom, .logo-card { animation: none !important } }
 .scrolling-text-top span, .scrolling-text-bottom span { white-space: pre }

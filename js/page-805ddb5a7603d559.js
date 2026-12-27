@@ -1243,6 +1243,7 @@
                                             className:
                                                 "absolute w-full h-full left-[50%] top-[50%] -translate-x-[50%] -translate-y-[50%] bg-diagonal-grid bg-[size:80px_80px] bg-[position:-2.5px_-2.5px]",
                                         }),
+                                        (0, a.jsx)("p", { className: "imad-mark", children: "\u00A9 Imad\u2122" }),
                                     ],
                                 }),
                                 (0, a.jsxs)("div", {
@@ -1691,7 +1692,7 @@
                                                                                     children: [
                                                                                         (0, a.jsx)("span", {
                                                                                             className: "font-medium",
-                                                                                            children: " AAYU ",
+                                                                                            children: " Suwa Sihina ",
                                                                                         }),
                                                                                         (0, a.jsx)("span", {
                                                                                             className:
@@ -1773,13 +1774,13 @@
                                                                                         children: [
                                                                                             (0, a.jsx)("span", {
                                                                                                 className: "font-medium",
-                                                                                                children: " M LEARN ",
+                                                                                                children: " ELVO ",
                                                                                             }),
                                                                                             (0, a.jsx)("span", {
                                                                                                 className:
                                                                                                     "text-sm text-muted-foreground",
                                                                                                 children:
-                                                                                                    " Advanced AI ChatBot ",
+                                                                                                    " Advanced AI Assistant ",
                                                                                             }),
                                                                                         ],
                                                                                     }),
@@ -1825,7 +1826,7 @@
                                                                                 variant: "secondary",
                                                                                 className:
                                                                                     "shrink-0 tabular text-xs font-normal text-muted-foreground ",
-                                                                                children: "2023 - 2026",
+                                                                                children: "2023",
                                                                             }),
                                                                         ],
                                                                     }),

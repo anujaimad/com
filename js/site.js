@@ -118,20 +118,6 @@
   window.addEventListener("resize", fit);
 })();
 
-/* Small copyright line on the left edge of both pages. */
-(function () {
-  "use strict";
-  var n = 0, t = setInterval(add, 300);
-  function add() {
-    if (n++ > 40) clearInterval(t);
-    if (!document.body || document.readyState === "loading" || document.querySelector(".imad-mark")) return;
-    var p = document.createElement("p");
-    p.className = "imad-mark";
-    p.textContent = "\u00A9 Imad\u2122";
-    document.body.appendChild(p);
-  }
-})();
-
 /* Moving the board by holding an album or a book must not count as a click on it. */
 (function () {
   "use strict";
