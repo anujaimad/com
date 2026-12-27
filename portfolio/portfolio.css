@@ -249,5 +249,23 @@ dialog { margin: auto; }
   .pd-videos { grid-template-columns: 1fr; }
   .pd-gallery { grid-template-columns: 1fr 1fr; }
 }
+/* a sideways swipe inside a window belongs to the window, not to the browser's back gesture */
+dialog, .pd-body, .pd-head, .lb-stage { touch-action: pan-y pinch-zoom; }
+@media (max-width: 860px) { .pd-head h2 a { padding: 6px 0 2px; margin-bottom: 4px; min-height: 34px; } }
+@media (max-width: 350px) {
+  .panel { padding: 16px; }
+  .role { font-size: 14px; white-space: nowrap; }
+  .stats { gap: 6px; }
+  .stats li { padding: 0 7px; font-size: 12px; }
+}
+@media (max-width: 640px) and (min-height: 501px) {
+  .lb-prev, .lb-next { top: auto; bottom: calc(22px + env(safe-area-inset-bottom)); transform: none; width: 48px; height: 48px; }
+  .lb-prev { left: calc(50% - 56px); }
+  .lb-next { right: calc(50% - 56px); }
+  .lb-stage { padding-bottom: 84px; }
+  .lb-stage img { max-height: calc(100dvh - 190px); }
+}
+/* phones held sideways */
+@media (max-height: 500px) { .pd-cover { aspect-ratio: auto; height: 52vh; } .pd-cover img { object-fit: contain; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 .sticker img { filter: drop-shadow(0 6px 8px rgba(0,0,0,.28)); }

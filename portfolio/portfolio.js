@@ -211,6 +211,15 @@
     if (location.hash) history.replaceState(null, "", location.pathname + location.search);
   });
 
+  // phones: swipe left or right to change the photo
+  var swipe = null;
+  lb.addEventListener("touchstart", function (e) { swipe = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+  lb.addEventListener("touchend", function (e) {
+    if (!swipe) return;
+    var t = e.changedTouches[0], dx = t.clientX - swipe.x, dy = t.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4 && current && current.gallery && current.gallery.length > 1) openLightbox(lbIndex + (dx < 0 ? 1 : -1));
+  }, { passive: true });
   lb.addEventListener("click", function (e) {
     if (e.target.closest("[data-close]")) return lb.close();
     if (e.target.closest(".lb-prev")) return openLightbox(lbIndex - 1);
@@ -375,7 +384,12 @@
       if (Math.abs(d) > 1 && Math.abs(d) < vp.clientWidth * 0.24) vp.scrollBy({ left: -d, behavior: "smooth" });
     }, 160);
   }
-  vp.addEventListener("touchstart", function () { touching = 1; clearTimeout(settle); }, { passive: true });
+  vp.addEventListener("touchstart", function () {
+    touching = 1; clearTimeout(settle);
+    // one pixel away from the ends, so a sideways swipe there never turns into the browser's "back"
+    var max = vp.scrollWidth - vp.clientWidth;
+    if (vp.scrollLeft < 1) vp.scrollLeft = 1; else if (vp.scrollLeft > max - 1) vp.scrollLeft = max - 1;
+  }, { passive: true });
   ["touchend", "touchcancel"].forEach(function (n) { vp.addEventListener(n, function (e) { touching = e.touches.length; straighten(); }, { passive: true }); });
   vp.addEventListener("scroll", straighten, { passive: true });
   if ("ResizeObserver" in window) new ResizeObserver(place).observe(content);

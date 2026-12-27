@@ -3909,7 +3909,8 @@ img, video, canvas, svg { -webkit-user-drag: none; -webkit-touch-callout: none }
 body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none }
 html[data-shield] body > *, html[data-shield] dialog { filter: blur(26px) !important }
 @media print { html, body { display: none !important } }
-@media (max-width: 860px) { .orchestration.grid > .orchestration { translate: var(--home-side, 0px) var(--home-shift, 0px); scale: var(--home-scale, 1) } .orchestration.grid > .orchestration .tabular { white-space: nowrap } }
+html[style*="--home-scale"] .orchestration.grid > .orchestration { translate: var(--home-side, 0px) var(--home-shift, 0px); scale: var(--home-scale, 1) }
+@media (max-width: 860px) { .orchestration.grid > .orchestration .tabular { white-space: nowrap } }
 @property --lx { syntax: "<percentage>"; inherits: true; initial-value: 50% }
 @property --ly { syntax: "<percentage>"; inherits: true; initial-value: 45% }
 @property --lr { syntax: "<length>"; inherits: true; initial-value: 0px }
@@ -3939,3 +3940,9 @@ html[data-song] .drag-hint { display: none !important }
 .scrolling-text-bottom { animation-direction: reverse }
 .scrolling-text-top span, .scrolling-text-bottom span { white-space: pre }
 @media (prefers-reduced-motion: reduce) { .scrolling-text-top, .scrolling-text-bottom, .logo-card { animation: none !important } }
+/* phones: the "Anuja" cursor walks the same path as on a computer, moved by the graphics chip instead of a script */
+@keyframes wander { 0%, 100% { translate: 0 0 } 10% { translate: 120px -60px } 25% { translate: 80px 30px } 35% { translate: -50px -90px } 50% { translate: -150px 20px } 60% { translate: 30px 80px } 75% { translate: 200px -40px } 85% { translate: -80px 60px } 95% { translate: 40px -20px } }
+.wander { animation: wander 12s cubic-bezier(.25,.46,.45,.94) infinite; will-change: translate }
+html { touch-action: manipulation }
+html, body, dialog, .pd-body { overscroll-behavior: none }
+@media (max-width: 350px) { .orchestration.grid > .orchestration span, .orchestration.grid > .orchestration p { letter-spacing: -.01em } }

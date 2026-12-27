@@ -46,6 +46,8 @@
       var p = tune.play();
       if (p) p.catch(function (e) { if (e.name === "AbortError" || current !== src) return; window.SiteMusic.stop(src); if (onend) onend(); });
     },
+    // the stop button: whatever is playing, stop it
+    halt: function () { if (tune) { tune.pause(); window.SiteMusic.stop(current); } },
     stop: function (src) {
       if (!tune || src !== current) return;
       tune.pause();
@@ -131,19 +133,29 @@
     var c = card();
     if (!c) return false;
     root.style.removeProperty("--home-scale"); root.style.removeProperty("--home-shift"); root.style.removeProperty("--home-side");
-    if (window.innerWidth > 860) return true;
-    var board = document.querySelector(".cursor-move"), r = c.getBoundingClientRect();
-    if (board && !/none|matrix\(1, 0, 0, 1, 0, 0\)/.test(getComputedStyle(board).transform)) return true;
-    var top = 16, room = window.innerHeight - top - 92, k = Math.min(1, room / r.height), h = r.height * k;
+    // measure the card as if the board had not been moved yet, so turning the phone never makes it jump
+    var board = document.querySelector(".cursor-move"), r = c.getBoundingClientRect(), t = board && getComputedStyle(board).transform,
+      m = t && t !== "none" ? new DOMMatrixReadOnly(t) : { m41: 0, m42: 0 };
+    r = { left: r.left - m.m41, top: r.top - m.m42, width: r.width, height: r.height };
+    var top = 16, room = window.innerHeight - top - 92, phone = window.innerWidth <= 860;
+    if (!phone && r.height <= room && r.top >= 8) return true;
+    // shrink a little when that is enough; never below a readable size. If it is still too tall,
+    // start at the top of the card and let the visitor drag down.
+    var k = Math.max(0.78, Math.min(1, room / r.height)), h = r.height * k;
     root.style.setProperty("--home-scale", k);
-    root.style.setProperty("--home-shift", Math.round(top + (room - h) / 2 + h / 2 - (r.top + r.height / 2)) + "px");
+    root.style.setProperty("--home-shift", Math.round(top + Math.max(0, room - h) / 2 + h / 2 - (r.top + r.height / 2)) + "px");
     r = c.getBoundingClientRect();
-    root.style.setProperty("--home-side", Math.round(window.innerWidth / 2 - (r.left + r.width / 2)) + "px");
+    root.style.setProperty("--home-side", Math.round(window.innerWidth / 2 - (r.left - m.m41 + r.width / 2)) + "px");
     return true;
   }
   if (document.querySelector("#viewport")) return;
   var n = 0, t = setInterval(function () { if ((fit() && ++n > 6) || n++ > 60) clearInterval(t); }, 250);
-  window.addEventListener("resize", fit);
+  // the address bar of a phone sliding away is not a real change of size
+  var w = window.innerWidth, hh = window.innerHeight;
+  window.addEventListener("resize", function () {
+    if (w === window.innerWidth && Math.abs(hh - window.innerHeight) < 130) return;
+    w = window.innerWidth; hh = window.innerHeight; fit();
+  });
 })();
 
 /* Moving the board by holding an album or a book must not count as a click on it. */

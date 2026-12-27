@@ -43,6 +43,7 @@
                                 (u.current && u.current.stop(), n(null));
                             },
                             stopTrack: () => {
+                                window.SiteMusic && window.SiteMusic.halt(),
                                 (u.current && u.current.stop(),
                                     n(null),
                                     o(null),
@@ -230,7 +231,25 @@
                             }
                         );
                     }, [v, b, r, c, n]),
-                    (0, l.useImperativeHandle)(t, () => ({
+                    (0, l.useEffect)(() => {
+                            // turning the phone changes how far the board may go: bring it back inside, even while it is still gliding
+                            let e = () => {
+                                if (!r.current || !w.current) return;
+                                let e = Math.max(0, (r.current.offsetWidth - w.current.offsetWidth) / 2),
+                                    t = Math.max(0, (r.current.offsetHeight - w.current.offsetHeight) / 2),
+                                    s = (e, t) => Math.max(-t, Math.min(t, e));
+                                let a = s(v.get(), e),
+                                    l = s(b.get(), t);
+                                (Math.abs(a - v.get()) > 0.5 && (v.stop(), v.set(a)), Math.abs(l - b.get()) > 0.5 && (b.stop(), b.set(l)));
+                            },
+                                t = () => { e(); requestAnimationFrame(e); setTimeout(e, 250); },
+                            s = () => { setTimeout(e, 420); };
+                            return (
+                                window.addEventListener("resize", t), window.addEventListener("pointerup", s), window.addEventListener("pointercancel", s),
+                                () => { window.removeEventListener("resize", t); window.removeEventListener("pointerup", s); window.removeEventListener("pointercancel", s); }
+                            );
+                        }, [r, v, b]),
+                        (0, l.useImperativeHandle)(t, () => ({
                         startDrag: (e) => {
                             h.start(e);
                         },
@@ -485,7 +504,7 @@
                         i = "number" == typeof t && "number" == typeof s;
                     return (0, a.jsx)(a.Fragment, {
                         children: (0, a.jsxs)(f.P.div, {
-                            className: "absolute z-50 h-4 w-4 rounded-full",
+                            className: "absolute z-50 h-4 w-4 rounded-full" + (COARSE && i ? " wander" : ""),
                             style: {
                                 top: i ? void 0 : s,
                                 left: i ? void 0 : t,
