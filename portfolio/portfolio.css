@@ -30,7 +30,6 @@ body { margin: 0; overflow: hidden; -webkit-font-smoothing: antialiased; }
 .grid > :nth-child(2) { --stagger: 3; }
 .grid > :nth-child(n+3) { --stagger: 4; }
 .content > .worked { --stagger: 5; }
-.bg .imad-mark { top: 50vh; }
 
 /* ---------- content ---------- */
 .content { position: relative; width: 760px; margin: 0 auto; padding: 28px 0 130px; cursor: default; }
