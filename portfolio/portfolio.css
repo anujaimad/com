@@ -32,7 +32,8 @@ body { margin: 0; overflow: hidden; -webkit-font-smoothing: antialiased; }
 .content > .worked { --stagger: 5; }
 
 /* ---------- content ---------- */
-.content { position: relative; width: 760px; margin: 0 auto; padding: 28px 0 130px; cursor: default; }
+/* open board above the first box, like home; the page starts scrolled down to the box */
+.content { position: relative; width: 760px; margin: 1000px auto 0; padding: 28px 0 130px; cursor: default; }
 .panel, .card { background: hsl(var(--component)); color: var(--ink); border-radius: 8px; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1); }
 .panel { padding: 24px; }
 .intro { position: relative; display: flex; flex-direction: column; gap: 16px; }

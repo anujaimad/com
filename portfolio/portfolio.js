@@ -358,19 +358,21 @@
   // ----- phones and small tablets: the same board around the page, like home -----
   // The boxes are narrower and the page is longer there, so the objects move in and spread down with it.
   var small = window.matchMedia("(max-width: 860px)"), board = document.querySelector(".board"), content = document.querySelector(".content");
-  var DESK_HALF = 380, DESK_HEIGHT = 4645, things = [].slice.call(document.querySelectorAll(".items > .item")).map(function (n) {
+  var TOP = 1000, DESK_HALF = 380, DESK_HEIGHT = 4645, things = [].slice.call(document.querySelectorAll(".items > .item")).map(function (n) {
     return { n: n, l: parseFloat(n.style.left), t: parseFloat(n.style.top), w: parseFloat(n.style.width) };
   });
   function place() {
     var on = small.matches, shift = on ? DESK_HALF - content.offsetWidth / 2 : 0, k = on ? content.offsetHeight / DESK_HEIGHT : 1;
     board.style.width = on ? 3200 - 2 * shift + "px" : "";
     things.forEach(function (o) {
-      var right = o.l + o.w / 2 > 1600;
-      o.n.style.left = o.l + (right ? -shift : shift) + "px";
-      o.n.style.top = Math.round(o.t * k) + "px";
+      var mid = o.l + o.w / 2, above = o.t < TOP - 60;
+      // above the boxes everything is spread over the full width; beside them it keeps its distance from the boxes
+      o.n.style.left = Math.round(above ? 1600 + (mid - 1600) * (1600 - shift) / 1600 - o.w / 2 : o.l + (mid > 1600 ? -shift : shift)) + "px";
+      o.n.style.top = Math.round(above ? o.t : TOP + (o.t - TOP) * k) + "px";
     });
   }
   var width = 0;
+  vp.scrollTop = TOP - (small.matches ? 34 : 12);
   function layout() { place(); if (width !== window.innerWidth) { width = window.innerWidth; centre(); } }
   layout();
   window.addEventListener("resize", layout);
