@@ -242,8 +242,8 @@
                         dragControls: h,
                         dragConstraints: r,
                         dragElastic: 0,
-                        dragMomentum: !1,
-                        dragTransition: { power: 0.2, timeConstant: 100 },
+                        dragMomentum: COARSE,
+                        dragTransition: { power: 0.3, timeConstant: 220 },
                         onDragStart: () => {
                             (o(!0), c || (d(!0), null == n || n()));
                         },
@@ -307,11 +307,11 @@
                     }, []),
                     (0, a.jsxs)(y.P.div, {
                         ref: i,
-                        drag: !0,
+                        drag: !COARSE,
                         dragConstraints: c,
                         dragElastic: 0.1,
                         dragSnapToOrigin: !0,
-                        "data-draggable-card": !0,
+                        "data-draggable-card": COARSE ? void 0 : !0,
                         onDragStart: () => {
                             document.body.style.cursor = "grabbing";
                         },
@@ -493,7 +493,7 @@
                                 ...r,
                             },
                             initial: { scale: 1, opacity: 1, x: i ? t : 0, y: i ? s : 0 },
-                            animate: {
+                            animate: COARSE ? { scale: 1, opacity: 1, x: i ? t : 0, y: i ? s : 0 } : {
                                 scale: 1,
                                 opacity: 1,
                                 x: i
@@ -565,377 +565,101 @@
             var _ = s(86259),
                 S = s(3998),
                 M = s(74464);
+            // Drawing pad. It draws straight on the canvas, only while it is on the screen,
+            // so it costs nothing while the visitor is somewhere else on the board.
+            let COARSE = window.matchMedia("(pointer: coarse)").matches;
+            let HELLO = [ [8.69, 166.55], [36.24, 151.24], [61.34, 131.55], [89.82, 98.03], [109.2, 75.15], [119.63, 49.02], [120.12, 31], [120.37, 17.6], [113.84, 7.44], [101.76, 7.44], [88.36, 7.44], [79.92, 17.6], [74.71, 40.94], [69.01, 66.58], [64.79, 96], [54.12, 190.36], [55.16, 181.14], [60.63, 133.11], [81.41, 98.05], [107.96, 98.05], [123.84, 98.05], [133.94, 110.7], [131.07, 128.82], [129.46, 139.49], [127.59, 150.41], [125.41, 163.06], [122.87, 178.94], [130.13, 191.35], [152.12, 191.35], [184.2, 191.35], [219.19, 173.52], [237.1, 145.92], [243.2, 136.51], [245.68, 128.07], [245.93, 119.88], [246.18, 105], [237.74, 93.83], [222.85, 93.83], [203.99, 93.83], [189.6, 115.17], [189.6, 142.47], [189.6, 171.75], [205.48, 192.34], [239.21, 192.34], [285.07, 192.34], [335.86, 137.29], [359.2, 75.86], [365.79, 58.51], [368.26, 42.41], [368.26, 31.15], [368.26, 17.81], [364.04, 7.56], [352.13, 7.56], [340.47, 7.56], [332.78, 16.61], [325.83, 30.91], [317.69, 47.5], [311.67, 71.42], [309.2, 98.45], [303, 166.3], [316.9, 191.35], [349.94, 191.35], [390, 191.35], [434.54, 135.53], [457.29, 75.67], [463.8, 58.51], [466.28, 42.41], [466.28, 31.15], [466.28, 17.81], [462.06, 7.56], [450.15, 7.56], [438.48, 7.56], [430.79, 16.61], [423.84, 30.91], [415.7, 47.5], [409.68, 71.42], [407.22, 98.45], [401.02, 166.3], [414.91, 191.35], [444.42, 191.35], [473.87, 191.35], [489.88, 165.67], [499.47, 138.4], [508.96, 111.45], [520.62, 94.82], [544.94, 94.82], [565.04, 94.82], [580.92, 109.71], [580.92, 137.75], [580.92, 168.77], [560.79, 192.09], [535.36, 192.34], [512.98, 192.59], [498.29, 174.48], [499.77, 147.18], [501.51, 116.91], [519.87, 94.82], [543.94, 94.82], [557.84, 94.82], [569.51, 101], [578.68, 107.73], [603.55, 125.87], [622.71, 114.66], [630.05, 96.72], ].map((e) => [0.4 * e[0] + 55, 0.4 * e[1] + 130]);
             let D = (0, l.forwardRef)((e, t) => {
-                let { className: s, style: r } = e,
-                    n = (0, l.useRef)(null),
+                let n = (0, l.useRef)(null),
                     i = (0, l.useRef)(null),
+                    api = (0, l.useRef)({}),
                     [o, c] = (0, l.useState)("#CC5DE8"),
-                    [d, x] = (0, l.useState)(8),
-                    [m, u] = (0, l.useState)(!1),
-                    [f, h] = (0, l.useState)([]),
-                    [g, p] = (0, l.useState)([
-                        {
-                            points: [
-                                { x: 8.69, y: 166.55, t: 0 },
-                                { x: 36.24, y: 151.24, t: 10 },
-                                { x: 61.34, y: 131.55, t: 20 },
-                                { x: 89.82, y: 98.03, t: 30 },
-                                { x: 109.2, y: 75.15, t: 40 },
-                                { x: 119.63, y: 49.02, t: 50 },
-                                { x: 120.12, y: 31, t: 60 },
-                                { x: 120.37, y: 17.6, t: 70 },
-                                { x: 113.84, y: 7.44, t: 80 },
-                                { x: 101.76, y: 7.44, t: 90 },
-                                { x: 88.36, y: 7.44, t: 100 },
-                                { x: 79.92, y: 17.6, t: 110 },
-                                { x: 74.71, y: 40.94, t: 120 },
-                                { x: 69.01, y: 66.58, t: 130 },
-                                { x: 64.79, y: 96, t: 140 },
-                                { x: 54.12, y: 190.36, t: 150 },
-                                { x: 55.16, y: 181.14, t: 0 },
-                                { x: 60.63, y: 133.11, t: 10 },
-                                { x: 81.41, y: 98.05, t: 20 },
-                                { x: 107.96, y: 98.05, t: 30 },
-                                { x: 123.84, y: 98.05, t: 40 },
-                                { x: 133.94, y: 110.7, t: 50 },
-                                { x: 131.07, y: 128.82, t: 60 },
-                                { x: 129.46, y: 139.49, t: 70 },
-                                { x: 127.59, y: 150.41, t: 80 },
-                                { x: 125.41, y: 163.06, t: 90 },
-                                { x: 122.87, y: 178.94, t: 100 },
-                                { x: 130.13, y: 191.35, t: 110 },
-                                { x: 152.12, y: 191.35, t: 120 },
-                                { x: 184.2, y: 191.35, t: 130 },
-                                { x: 219.19, y: 173.52, t: 140 },
-                                { x: 237.1, y: 145.92, t: 150 },
-                                { x: 243.2, y: 136.51, t: 160 },
-                                { x: 245.68, y: 128.07, t: 170 },
-                                { x: 245.93, y: 119.88, t: 180 },
-                                { x: 246.18, y: 105, t: 190 },
-                                { x: 237.74, y: 93.83, t: 200 },
-                                { x: 222.85, y: 93.83, t: 210 },
-                                { x: 203.99, y: 93.83, t: 220 },
-                                { x: 189.6, y: 115.17, t: 230 },
-                                { x: 189.6, y: 142.47, t: 240 },
-                                { x: 189.6, y: 171.75, t: 250 },
-                                { x: 205.48, y: 192.34, t: 260 },
-                                { x: 239.21, y: 192.34, t: 270 },
-                                { x: 285.07, y: 192.34, t: 280 },
-                                { x: 335.86, y: 137.29, t: 290 },
-                                { x: 359.2, y: 75.86, t: 300 },
-                                { x: 365.79, y: 58.51, t: 310 },
-                                { x: 368.26, y: 42.41, t: 320 },
-                                { x: 368.26, y: 31.15, t: 330 },
-                                { x: 368.26, y: 17.81, t: 340 },
-                                { x: 364.04, y: 7.56, t: 350 },
-                                { x: 352.13, y: 7.56, t: 360 },
-                                { x: 340.47, y: 7.56, t: 370 },
-                                { x: 332.78, y: 16.61, t: 380 },
-                                { x: 325.83, y: 30.91, t: 390 },
-                                { x: 317.69, y: 47.5, t: 400 },
-                                { x: 311.67, y: 71.42, t: 410 },
-                                { x: 309.2, y: 98.45, t: 420 },
-                                { x: 303, y: 166.3, t: 430 },
-                                { x: 316.9, y: 191.35, t: 440 },
-                                { x: 349.94, y: 191.35, t: 450 },
-                                { x: 390, y: 191.35, t: 460 },
-                                { x: 434.54, y: 135.53, t: 470 },
-                                { x: 457.29, y: 75.67, t: 480 },
-                                { x: 463.8, y: 58.51, t: 490 },
-                                { x: 466.28, y: 42.41, t: 500 },
-                                { x: 466.28, y: 31.15, t: 510 },
-                                { x: 466.28, y: 17.81, t: 520 },
-                                { x: 462.06, y: 7.56, t: 530 },
-                                { x: 450.15, y: 7.56, t: 540 },
-                                { x: 438.48, y: 7.56, t: 550 },
-                                { x: 430.79, y: 16.61, t: 560 },
-                                { x: 423.84, y: 30.91, t: 570 },
-                                { x: 415.7, y: 47.5, t: 580 },
-                                { x: 409.68, y: 71.42, t: 590 },
-                                { x: 407.22, y: 98.45, t: 600 },
-                                { x: 401.02, y: 166.3, t: 610 },
-                                { x: 414.91, y: 191.35, t: 620 },
-                                { x: 444.42, y: 191.35, t: 630 },
-                                { x: 473.87, y: 191.35, t: 640 },
-                                { x: 489.88, y: 165.67, t: 650 },
-                                { x: 499.47, y: 138.4, t: 660 },
-                                { x: 508.96, y: 111.45, t: 670 },
-                                { x: 520.62, y: 94.82, t: 680 },
-                                { x: 544.94, y: 94.82, t: 690 },
-                                { x: 565.04, y: 94.82, t: 700 },
-                                { x: 580.92, y: 109.71, t: 710 },
-                                { x: 580.92, y: 137.75, t: 720 },
-                                { x: 580.92, y: 168.77, t: 730 },
-                                { x: 560.79, y: 192.09, t: 740 },
-                                { x: 535.36, y: 192.34, t: 750 },
-                                { x: 512.98, y: 192.59, t: 760 },
-                                { x: 498.29, y: 174.48, t: 770 },
-                                { x: 499.77, y: 147.18, t: 780 },
-                                { x: 501.51, y: 116.91, t: 790 },
-                                { x: 519.87, y: 94.82, t: 800 },
-                                { x: 543.94, y: 94.82, t: 810 },
-                                { x: 557.84, y: 94.82, t: 820 },
-                                { x: 569.51, y: 101, t: 830 },
-                                { x: 578.68, y: 107.73, t: 840 },
-                                { x: 603.55, y: 125.87, t: 850 },
-                                { x: 622.71, y: 114.66, t: 860 },
-                                { x: 630.05, y: 96.72, t: 870 },
-                            ].map((e) => ({ x: 0.4 * e.x + 55, y: 0.4 * e.y + 130, t: e.t })),
-                            color: "#597BD5",
-                            strokeWidth: 8,
-                        },
-                    ]),
-                    [v, b] = (0, l.useState)(0),
-                    [w, j] = (0, l.useState)(0.65),
-                    [y, N] = (0, l.useState)(50),
-                    [k, C] = (0, l.useState)(20),
-                    E = (0, l.useRef)(),
-                    L = [
-                        "#69DB7C",
-                        "#4DABF7",
-                        "#CC5DE8",
-                        "#FF6B6B",
-                        "#FFD43B",
-                        "#51CF66",
-                        "#F59E0B",
-                    ],
                     [P, _] = (0, l.useState)(!1),
-                    [D, A] = (0, l.useState)(!1),
-                    [z, R] = (0, l.useState)(0),
-                    [F, Y] = (0, l.useState)(!1),
-                    B = (0, l.useRef)(),
-                    T = (0, l.useCallback)(
-                        (e, t, s) => {
-                            if (w <= 0) return { x: e, y: t };
-                            let a =
-                                Math.sin(e * y + 0.01 * s) *
-                                Math.sin(t * y * 0.5 + 0.02 * s) *
-                                w,
-                                l =
-                                    Math.sin(t * y + 0.015 * s) *
-                                    Math.sin(e * y * 0.5 + 0.025 * s) *
-                                    w;
-                            return { x: e + a, y: t + l };
-                        },
-                        [w, y],
-                    ),
-                    I = (0, l.useCallback)(
-                        (e) => {
-                            let t,
-                                s,
-                                a = i.current;
-                            if (!a) return { x: 0, y: 0, t: 0 };
-                            let l = a.getBoundingClientRect();
-                            if ("touches" in e && e.touches.length > 0)
-                                ((t = e.touches[0].clientX), (s = e.touches[0].clientY));
-                            else {
-                                if (!("clientX" in e)) return { x: 0, y: 0, t: 0 };
-                                ((t = e.clientX), (s = e.clientY));
-                            }
-                            let r = t - l.left,
-                                n = s - l.top,
-                                o = l.width / 2,
-                                c = l.height / 2,
-                                d = (2 * Math.PI) / 180,
-                                x = r - o,
-                                m = n - c;
-                            return {
-                                x: x * Math.cos(d) - m * Math.sin(d) + o - 6,
-                                y: x * Math.sin(d) + m * Math.cos(d) + c - 6,
-                                t: Date.now() - v,
-                            };
-                        },
-                        [v],
-                    ),
-                    U = (0, l.useCallback)(
-                        (e) => {
-                            (h([]),
-                                b(Date.now()),
-                                h([{ ...I(e), t: 0 }]),
-                                u(!0),
-                                e.preventDefault(),
-                                e.stopPropagation());
-                        },
-                        [I],
-                    ),
-                    H = (0, l.useCallback)(
-                        (e) => {
-                            if (!m) return;
-                            let t = I(e);
-                            (h((e) => [...e, t]), e.preventDefault(), e.stopPropagation());
-                        },
-                        [m, I],
-                    ),
-                    W = (0, l.useCallback)(() => {
-                        if (m) {
-                            if ((u(!1), f.length > 0)) {
-                                let e = { points: [...f], color: o, strokeWidth: d };
-                                p((t) => [...t, e]);
-                            }
-                            h([]);
-                        }
-                    }, [m, f, o, d]),
-                    X = (0, l.useCallback)(() => {
-                        let e = i.current;
-                        if (!e) return;
-                        let t = e.getContext("2d");
-                        if (t) {
-                            t.clearRect(0, 0, e.width, e.height);
-                            for (let e = 0; e < g.length; e++) {
-                                let s = g[e],
-                                    a = 0 === e ? Math.min(z, s.points.length) : s.points.length;
-                                if (!(a <= 0)) {
-                                    if (
-                                        (t.save(),
-                                            (t.strokeStyle = s.color),
-                                            (t.lineWidth = s.strokeWidth),
-                                            (t.lineCap = "round"),
-                                            (t.lineJoin = "round"),
-                                            1 === a)
-                                    ) {
-                                        ((t.fillStyle = s.color), t.beginPath());
-                                        let e = s.points[0],
-                                            a = T(e.x, e.y, k);
-                                        (t.arc(a.x, a.y, s.strokeWidth / 2, 0, 2 * Math.PI),
-                                            t.fill());
-                                    } else if (a > 1) {
-                                        t.beginPath();
-                                        let e = s.points[0],
-                                            l = T(e.x, e.y, k);
-                                        t.moveTo(l.x, l.y);
-                                        for (let e = 1; e < a; e++) {
-                                            let a = s.points[e],
-                                                l = T(a.x, a.y, k);
-                                            t.lineTo(l.x, l.y);
-                                        }
-                                        t.stroke();
-                                    }
-                                    t.restore();
-                                }
-                            }
-                        }
-                    }, [g, T, k, z]),
-                    q = (0, l.useCallback)(() => {
-                        let e = i.current;
-                        if (!e) return;
-                        let t = e.getContext("2d");
-                        if (t && (X(), 0 !== f.length)) {
-                            if (
-                                (t.save(),
-                                    (t.strokeStyle = o),
-                                    (t.lineWidth = d),
-                                    (t.lineCap = "round"),
-                                    (t.lineJoin = "round"),
-                                    1 === f.length)
-                            ) {
-                                ((t.fillStyle = o), t.beginPath());
-                                let e = f[0],
-                                    s = T(e.x, e.y, k);
-                                (t.arc(s.x, s.y, d / 2, 0, 2 * Math.PI), t.fill());
-                            } else {
-                                t.beginPath();
-                                let e = f[0],
-                                    s = T(e.x, e.y, k);
-                                t.moveTo(s.x, s.y);
-                                for (let e = 1; e < f.length; e++) {
-                                    let s = f[e],
-                                        a = T(s.x, s.y, k);
-                                    t.lineTo(a.x, a.y);
-                                }
-                                t.stroke();
-                            }
-                            t.restore();
-                        }
-                    }, [f, o, d, T, k, X]),
-                    O = (0, l.useCallback)(() => {
-                        E.current && cancelAnimationFrame(E.current);
-                        let e = () => {
-                            (C((e) => e + 25),
-                                (g.length > 0 || m) && (m ? q() : X()),
-                                (E.current = requestAnimationFrame(e)));
-                        };
-                        E.current = requestAnimationFrame(e);
-                    }, [g.length, m, q, X]),
-                    G = (0, l.useCallback)(() => {
-                        var e;
-                        if (F) return;
-                        (Y(!0), R(0));
-                        let t = (null == (e = g[0]) ? void 0 : e.points.length) || 0,
-                            s = 0;
-                        (B.current && clearInterval(B.current),
-                            (B.current = setInterval(() => {
-                                (R(++s), s >= t && (clearInterval(B.current), Y(!1)));
-                            }, 50)));
-                    }, [F, g]);
+                    color = (0, l.useRef)(o),
+                    L = ["#69DB7C", "#4DABF7", "#CC5DE8", "#FF6B6B", "#FFD43B", "#51CF66", "#F59E0B"];
+                color.current = o;
                 return (
                     (0, l.useEffect)(() => {
-                        let e = i.current;
-                        if (!e) return;
-                        let t = e.getContext("2d");
-                        if (!t) return;
-                        e.getBoundingClientRect();
-                        let s = window.devicePixelRatio || 1;
-                        ((e.width = 360 * s),
-                            (e.height = 360 * s),
-                            t.scale(s, s),
-                            (e.style.width = "360px"),
-                            (e.style.height = "360px"));
-                        let a = (e) => {
-                            (e.stopPropagation(), U(e));
-                        },
-                            l = (e) => {
-                                (e.stopPropagation(), H(e));
+                        let cv = i.current,
+                            ctx = cv && cv.getContext("2d");
+                        if (!ctx) return;
+                        let r = Math.min(window.devicePixelRatio || 1, 2),
+                            pause = window.matchMedia("(pointer: coarse)").matches ? 110 : 50;
+                        ((cv.width = 360 * r), (cv.height = 360 * r), ctx.scale(r, r), (ctx.lineCap = ctx.lineJoin = "round"));
+                        let hello = { p: HELLO, c: "#597BD5", n: 0 },
+                            strokes = [hello],
+                            now = null,
+                            seen = !1,
+                            raf = 0,
+                            last = 0,
+                            k = 20,
+                            timer = 0,
+                            shake = (x, y) => [
+                                x + Math.sin(50 * x + 0.01 * k) * Math.sin(25 * y + 0.02 * k) * 0.65,
+                                y + Math.sin(50 * y + 0.015 * k) * Math.sin(25 * x + 0.025 * k) * 0.65,
+                            ],
+                            draw = () => {
+                                ctx.clearRect(0, 0, 360, 360);
+                                for (let e of strokes) {
+                                    let t = e === hello ? Math.min(e.n, e.p.length) : e.p.length;
+                                    if (!t) continue;
+                                    ((ctx.strokeStyle = e.c), (ctx.lineWidth = 8), ctx.beginPath());
+                                    let s = shake(e.p[0][0], e.p[0][1]);
+                                    (ctx.moveTo(s[0], s[1]), ctx.lineTo(s[0] + 0.01, s[1]));
+                                    for (let a = 1; a < t; a++) ((s = shake(e.p[a][0], e.p[a][1])), ctx.lineTo(s[0], s[1]));
+                                    ctx.stroke();
+                                }
                             },
-                            r = () => W(),
-                            n = () => W(),
-                            o = (e) => {
-                                (e.preventDefault(), e.stopPropagation(), U(e));
+                            loop = (e) => {
+                                if (!seen) return void (raf = 0);
+                                ((raf = requestAnimationFrame(loop)), (now || e - last >= pause) && ((k += (e - last) * 1.5), (last = e), draw()));
                             },
-                            c = (e) => {
-                                (e.preventDefault(), e.stopPropagation(), H(e));
+                            eye = new IntersectionObserver((e) => {
+                                ((seen = e[e.length - 1].isIntersecting), seen && !raf && ((last = performance.now()), (raf = requestAnimationFrame(loop))));
+                            }),
+                            at = (e) => {
+                                let t = cv.getBoundingClientRect(),
+                                    s = 360 / (cv.offsetWidth || 360),
+                                    a = e.clientX - (t.left + t.width / 2),
+                                    l = e.clientY - (t.top + t.height / 2),
+                                    r = (2 * Math.PI) / 180;
+                                return [(a * Math.cos(r) - l * Math.sin(r)) * s + 180, (a * Math.sin(r) + l * Math.cos(r)) * s + 180];
                             },
-                            d = (e) => {
-                                (e.preventDefault(), e.stopPropagation(), W());
-                            };
-                        return (
-                            e.addEventListener("mousedown", a),
-                            e.addEventListener("mousemove", l),
-                            e.addEventListener("mouseup", r),
-                            e.addEventListener("mouseleave", n),
-                            e.addEventListener("touchstart", o, { passive: !1 }),
-                            e.addEventListener("touchmove", c, { passive: !1 }),
-                            e.addEventListener("touchend", d, { passive: !1 }),
-                            O(),
-                            () => {
-                                (e.removeEventListener("mousedown", a),
-                                    e.removeEventListener("mousemove", l),
-                                    e.removeEventListener("mouseup", r),
-                                    e.removeEventListener("mouseleave", n),
-                                    e.removeEventListener("touchstart", o),
-                                    e.removeEventListener("touchmove", c),
-                                    e.removeEventListener("touchend", d),
-                                    E.current && cancelAnimationFrame(E.current));
-                            }
-                        );
-                    }, [U, H, W, O]),
-                    (0, l.useImperativeHandle)(
-                        t,
-                        () => ({ startHelloAnimation: G, getElement: () => n.current }),
-                        [G],
-                    ),
+                            down = (e) => {
+                                (e.preventDefault(), e.stopPropagation(), (now = { p: [at(e)], c: color.current }), strokes.push(now));
+                                try { cv.setPointerCapture(e.pointerId); } catch (e) {}
+                            },
+                            move = (e) => {
+                                if (!now) return;
+                                e.stopPropagation();
+                                let t = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+                                (t.length ? t : [e]).forEach((e) => now && now.p.push(at(e)));
+                            },
+                            up = () => (now = null);
+                        (cv.addEventListener("pointerdown", down),
+                            cv.addEventListener("pointermove", move),
+                            cv.addEventListener("pointerup", up),
+                            cv.addEventListener("pointercancel", up),
+                            eye.observe(cv),
+                            (api.current = {
+                                clear: () => ((strokes = []), clearInterval(timer), draw()),
+                                hello: () => {
+                                    (clearInterval(timer), (hello.n = 0), (timer = setInterval(() => ++hello.n >= HELLO.length && clearInterval(timer), 50)));
+                                },
+                            }));
+                        return () => {
+                            (eye.disconnect(), clearInterval(timer), cancelAnimationFrame(raf), (seen = !1));
+                            (cv.removeEventListener("pointerdown", down), cv.removeEventListener("pointermove", move), cv.removeEventListener("pointerup", up), cv.removeEventListener("pointercancel", up));
+                        };
+                    }, []),
+                    (0, l.useImperativeHandle)(t, () => ({ startHelloAnimation: () => api.current.hello && api.current.hello(), getElement: () => n.current }), []),
                     (0, a.jsx)("div", {
                         ref: n,
                         className: "w-full h-full",
                         children: (0, a.jsxs)("div", {
-                            className:
-                                "relative w-full h-full mx-auto border border-4 border-[#CEB990] bg-[#ECDDC0] rounded-lg ",
+                            className: "relative w-full h-full mx-auto border border-4 border-[#CEB990] bg-[#ECDDC0] rounded-lg overflow-hidden",
                             children: [
-                                (0, a.jsx)("canvas", {
-                                    ref: i,
-                                    className:
-                                        "absolute top-0 left-0 cursor-crosshair w-full h-full",
-                                    style: { touchAction: "none" },
-                                }),
+                                (0, a.jsx)("canvas", { ref: i, className: "absolute top-0 left-0 cursor-crosshair w-full h-full", style: { touchAction: "none" } }),
                                 (0, a.jsxs)("div", {
                                     className:
                                         "absolute bottom-4 left-4 right-4 h-10 flex gap-2 justify-end pointer-events-none transition-all duration-300\n            }",
@@ -944,7 +668,7 @@
                                             className: "flex gap-2 items-center pointer-events-auto",
                                             children: (0, a.jsx)(S.$, {
                                                 onClick: () => {
-                                                    (p([]), h([]));
+                                                    api.current.clear && api.current.clear();
                                                 },
                                                 variant: "ghost",
                                                 className:
@@ -958,7 +682,7 @@
                                             className: "flex gap-2 items-center pointer-events-auto",
                                             children: (0, a.jsx)(S.$, {
                                                 onClick: () => {
-                                                    (_(!P), A(!P));
+                                                    _(!P);
                                                 },
                                                 variant: "ghost",
                                                 className:
@@ -978,7 +702,7 @@
                                                 "button",
                                                 {
                                                     onClick: () => {
-                                                        (c(e), _(!1), A(!1));
+                                                        (c(e), _(!1));
                                                     },
                                                     className:
                                                         "w-10 h-10 rounded-md border border-white border-4 cursor-pointer hover:scale-110 transition-all duration-300 animate-in slide-in-from-bottom opacity-0 ease-in",
@@ -1229,7 +953,7 @@
                                     children: [
                                         (0, a.jsx)("div", {
                                             id: "window",
-                                            style: { backgroundImage: "url('images/Layer-window.png')" },
+                                            style: { backgroundImage: "url('images/window-shade.webp')" },
                                             className:
                                                 " z-10 opacity-[0.6] absolute w-full h-full left-[50%] top-[50%] -translate-x-[50%] -translate-y-[50%] bg-cover",
                                         }),
@@ -2417,13 +2141,11 @@
                         [m, u, f],
                     ),
                     k = p === N,
-                    [C, { stop: E }] = (0, n.A)(y ? f : "", {
-                        volume: j,
-                        soundEnabled: y, html5: !0,
-                        onend: () => {
-                            (v(null), b(null), w(null));
-                        },
-                    });
+                    C = (0, l.useCallback)(
+                        () => window.SiteMusic.play(f, () => (v(null), b(null), w(null))),
+                        [f, v, b, w],
+                    ),
+                    E = (0, l.useCallback)(() => window.SiteMusic.stop(f), [f]);
                 return (
                     (0, l.useEffect)(() => {
                         k && w({ play: C, stop: E });

@@ -72,7 +72,7 @@
   function mediaFor(p) {
     var v = p.preview, box;
     if (v && v.video) {
-      var video = h("video", { src: v.video, poster: v.poster || "", preload: "none", loop: "", playsinline: "", width: v.width, height: v.height, "aria-label": p.title + " film", controlslist: "nodownload noremoteplayback", disablepictureinpicture: "" });
+      var video = h("video", { src: v.video, preload: "none", loop: "", playsinline: "", width: v.width, height: v.height, "aria-label": p.title + " film", controlslist: "nodownload noremoteplayback", disablepictureinpicture: "" });
       video.style.aspectRatio = v.width + " / " + v.height;
       box = h("div", { class: "media" + (v.height > v.width ? " tall" : "") }, [video, h("img", { class: "thumb", src: v.poster || "", alt: "", draggable: "false" }), h("span", { class: "play", "aria-hidden": "true", html: ICON_PLAY })]);
       var start = function () { startFilm(video); };
@@ -357,6 +357,19 @@
   function layout() { place(); if (width !== window.innerWidth) { width = window.innerWidth; centre(); } }
   layout();
   window.addEventListener("resize", layout);
+  // phones: after a mostly vertical swipe the page glides back to the middle, so the boxes stay straight
+  var touching = 0, settle;
+  function straighten() {
+    clearTimeout(settle);
+    settle = setTimeout(function () {
+      if (!small.matches || touching) return;
+      var d = vp.scrollLeft - (vp.scrollWidth - vp.clientWidth) / 2;
+      if (Math.abs(d) > 1 && Math.abs(d) < vp.clientWidth * 0.24) vp.scrollBy({ left: -d, behavior: "smooth" });
+    }, 160);
+  }
+  vp.addEventListener("touchstart", function () { touching = 1; clearTimeout(settle); }, { passive: true });
+  ["touchend", "touchcancel"].forEach(function (n) { vp.addEventListener(n, function (e) { touching = e.touches.length; straighten(); }, { passive: true }); });
+  vp.addEventListener("scroll", straighten, { passive: true });
   if ("ResizeObserver" in window) new ResizeObserver(place).observe(content);
   showSound();
 })();

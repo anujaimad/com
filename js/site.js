@@ -13,11 +13,7 @@
   try { on = localStorage.getItem("sound") !== "off"; } catch (e) {}
 
   function apply() {
-    if (window.Howler) {
-    // audio elements kept ready for the albums on the home page
-    if (window.Howler._html5AudioPool) for (var i = 0; i < 32; i++) window.Howler._html5AudioPool.push(new Audio());
-    window.Howler.mute(!on);
-  }
+    if (window.Howler) window.Howler.mute(!on);
     listeners.forEach(function (fn) { fn(on); });
   }
   window.SiteSound = {
@@ -31,6 +27,34 @@
     onChange: function (fn) { listeners.push(fn); }
   };
   if (window.Howler) window.Howler.mute(!on);
+
+  // One player for the home page albums. It starts inside the tap itself, which iPhones require,
+  // and nothing is downloaded until an album is chosen.
+  var tune = null, current = "", done = null;
+  window.SiteMusic = {
+    play: function (src, onend) {
+      if (!tune) {
+        tune = new Audio();
+        tune.addEventListener("ended", function () { var fn = done; window.SiteMusic.stop(current); if (fn) fn(); });
+      }
+      done = onend;
+      if (current !== src) { current = src; tune.src = src; }
+      try { tune.currentTime = 0; } catch (e) {}
+      tune.muted = !on;
+      tune.volume = 0.8;
+      root.setAttribute("data-song", "");
+      var p = tune.play();
+      if (p) p.catch(function (e) { if (e.name === "AbortError" || current !== src) return; window.SiteMusic.stop(src); if (onend) onend(); });
+    },
+    stop: function (src) {
+      if (!tune || src !== current) return;
+      tune.pause();
+      current = "";
+      done = null;
+      root.removeAttribute("data-song");
+    }
+  };
+  listeners.push(function (v) { if (tune) tune.muted = !v; });
   // another tab changed the switch
   window.addEventListener("storage", function (e) { if (e.key === "sound") { on = e.newValue !== "off"; apply(); } });
 
@@ -85,7 +109,11 @@
   }, true);
   document.addEventListener("pointerdown", function () { if (Date.now() - since > 600) show(); }, true);
 
-  if (HIDE_WHEN_AWAY) {
+  var TOUCH = window.matchMedia("(pointer: coarse)").matches;
+  if (HIDE_WHEN_AWAY && TOUCH) {
+    document.addEventListener("visibilitychange", function () { document.hidden ? hide() : show(); });
+    window.addEventListener("pageshow", show);
+  } else if (HIDE_WHEN_AWAY) {
     window.addEventListener("blur", function () {
       setTimeout(function () { if (!document.activeElement || document.activeElement.tagName !== "IFRAME") hide(); }, 0);
     });
