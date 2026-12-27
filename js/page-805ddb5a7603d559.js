@@ -967,7 +967,7 @@
                                             className:
                                                 "absolute w-full h-full left-[50%] top-[50%] -translate-x-[50%] -translate-y-[50%] bg-diagonal-grid bg-[size:80px_80px] bg-[position:-2.5px_-2.5px]",
                                         }),
-                                        (0, a.jsx)("p", { className: "imad-mark", children: "\u00A9 Imad\u2122" }),
+                                        (0, a.jsx)("p", { className: "imad-mark", children: "\u00A9 Imad" }),
                                     ],
                                 }),
                                 (0, a.jsxs)("div", {

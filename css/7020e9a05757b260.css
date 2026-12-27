@@ -3935,8 +3935,8 @@ html[data-shield] body > *, html[data-shield] dialog { filter: blur(26px) !impor
 .logo-card .logo-solid { -webkit-mask: radial-gradient(circle at var(--lx) var(--ly), transparent calc(var(--lr) - 1px), #000 var(--lr)); mask: radial-gradient(circle at var(--lx) var(--ly), transparent calc(var(--lr) - 1px), #000 var(--lr)) }
 .logo-card .logo-xray { -webkit-mask: radial-gradient(circle at var(--lx) var(--ly), #000 calc(var(--lr) - 1px), transparent var(--lr)); mask: radial-gradient(circle at var(--lx) var(--ly), #000 calc(var(--lr) - 1px), transparent var(--lr)) }
 @media (hover: none) { .logo-card:not(.lens-on) { --lr: 72px; --lx: 34%; --ly: 66% } }
-/* on the board itself: middle of its left edge, faint like a shadow */
-.imad-mark { position: absolute; left: 9px; top: 50%; margin: 0; transform: translateY(-50%); writing-mode: vertical-rl; font: 400 8px/10px var(--font-sohne), sans-serif; letter-spacing: .3px; white-space: nowrap; color: rgba(6,28,62,.42); pointer-events: none; user-select: none; -webkit-user-select: none }
+/* on the board itself: middle of its left edge, inside the gap between the grid lines */
+.imad-mark { position: absolute; left: 19.6px; top: 50%; top: calc(round(down, 50%, 80px) + 36.6px); margin: 0; transform: translate(-50%, -50%); writing-mode: vertical-rl; font: 400 6.6px/10px var(--font-sohne), sans-serif; letter-spacing: .1px; white-space: nowrap; color: rgba(6,28,62,.42); pointer-events: none; user-select: none; -webkit-user-select: none }
 /* the grid as one small ready-made picture: far less work for phones than five layers of gradients */
 #mat-texture { background: #2A6DB0 url(../images/board-tile.png) 0 0 / 80px 80px; background-image: image-set(url(../images/board-tile.png) 2x, url("../images/board-tile@3x.png") 3x) }
 #mat-texture #lines, #mat-texture #diagonal-lines { display: none }
