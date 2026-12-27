@@ -1004,19 +1004,31 @@
             D.displayName = "TurbulenceCanvas";
             var A = s(77883);
             function z() {
-                return (0, a.jsx)("div", {
-                    className: "relative group",
-                    children: (0, a.jsx)("div", {
-                        className:
-                            "relative w-full h-full overflow-hidden rounded-2xl overflow-hidden shadow-lg select-none cursor-none bg-black",
-                        children: (0, a.jsx)("img", {
-                            src: "./images/image_27.png",
-                            alt: "Logo variation 1",
-                            className:
-                                "w-full h-full object-contain transition-all select-none duration-150 ease-out",
+                let e = (e) => {
+                    let t = e.currentTarget,
+                        s = t.getBoundingClientRect();
+                    (t.style.setProperty("--lx", (((e.clientX - s.left) / s.width) * 100).toFixed(1) + "%"),
+                        t.style.setProperty("--ly", (((e.clientY - s.top) / s.height) * 100).toFixed(1) + "%"),
+                        t.classList.add("lens-on"));
+                },
+                    t = (e) => e.currentTarget.classList.remove("lens-on"),
+                    s = (e, t) =>
+                        (0, a.jsx)("img", {
+                            src: e,
+                            alt: "",
+                            className: "absolute inset-0 w-full h-full object-contain select-none pointer-events-none " + t,
                             draggable: !1,
-                        }),
-                    }),
+                        });
+                return (0, a.jsxs)("div", {
+                    className: "logo-card relative w-full h-full overflow-hidden rounded-2xl shadow-lg select-none bg-black",
+                    role: "img",
+                    "aria-label": "Imad logo",
+                    onPointerEnter: e,
+                    onPointerMove: e,
+                    onPointerDown: e,
+                    onPointerLeave: t,
+                    onPointerCancel: t,
+                    children: [s("images/logo-solid.webp", "logo-solid"), s("images/logo-xray.webp", "logo-xray")],
                 });
             }
             let R = (e) => {
@@ -1031,20 +1043,41 @@
                     c = (0, l.useRef)(null),
                     [d, m] = (0, l.useState)(!1),
                     [u, h] = (0, l.useState)(!1),
-                    p = (0, x.s)();
+                    p = (0, x.s)(),
+                    q = (0, l.useRef)(null);
                 ((0, l.useEffect)(() => {
                     let e = c.current,
-                        t =
-                            null == e
-                                ? void 0
-                                : e.getContext("2d", { willReadFrequently: !0 });
-                    if (e && t) {
-                        let s = new Image();
-                        ((s.onload = () => {
-                            t.drawImage(s, 0, 0, e.width, e.height);
-                        }),
-                            (s.src = "images/chess-poster.svg"));
-                    }
+                        t = null == e ? void 0 : e.getContext("2d", { willReadFrequently: !0 });
+                    if (!e || !t) return;
+                    let s = () => {
+                        if (e.dataset.scratched) return;
+                        let a = e.width,
+                            l = e.height,
+                            r = a / 360,
+                            n = getComputedStyle(document.body).getPropertyValue("--font-sohne") || "sans-serif",
+                            i = getComputedStyle(document.body).getPropertyValue("--font-plantijn") || "serif",
+                            o = t.createLinearGradient(0, 0, a, l);
+                        ([[0, "#C9CED6"], [0.28, "#EEF1F5"], [0.5, "#B7BDC8"], [0.74, "#E6E9EE"], [1, "#AEB5C0"]].forEach((e) => o.addColorStop(e[0], e[1])),
+                            (t.globalCompositeOperation = "source-over"),
+                            (t.fillStyle = o),
+                            t.fillRect(0, 0, a, l),
+                            (t.strokeStyle = "rgba(255,255,255,.5)"),
+                            (t.lineWidth = r));
+                        for (let e = -360; e < 360; e += 12) (t.beginPath(), t.moveTo(e * r, 0), t.lineTo((e + 360) * r, l), t.stroke());
+                        ((t.fillStyle = "#2B303A"),
+                            (t.textBaseline = "alphabetic"),
+                            (t.textAlign = "left"));
+                        let d = "500 " + 40 * r + "px " + n,
+                            x = "italic 400 " + 44 * r + "px " + i;
+                        t.font = d;
+                        let m = t.measureText("Scratch ").width;
+                        t.font = x;
+                        let u = t.measureText("me").width,
+                            f = (a - m - u) / 2;
+                        ((t.font = d), t.fillText("Scratch ", f, l / 2 + 6 * r), (t.font = x), t.fillText("me", f + m, l / 2 + 6 * r));
+                        ((t.font = "400 " + 15 * r + "px " + n), (t.fillStyle = "#59606C"), (t.textAlign = "center"), t.fillText("There is something under here", a / 2, l / 2 + 38 * r));
+                    };
+                    (s(), document.fonts && document.fonts.ready.then(s));
                 }, []),
                     (0, l.useEffect)(() => {
                         let e = () => {
@@ -1063,7 +1096,6 @@
                                 for (let e = 3; e < s.length; e += 4) 0 === s[e] && l++;
                                 (l / a) * 100 >= r &&
                                     (h(!0),
-                                        t.clearRect(0, 0, e.width, e.height),
                                         e &&
                                         ((e.style.pointerEvents = "none"),
                                             (e.style.opacity = "0")),
@@ -1079,15 +1111,15 @@
                                 d && v(e.clientX, e.clientY);
                             },
                             s = (e) => {
-                                if (!d) return;
+                                if (!d || !e.touches[0]) return;
                                 let t = e.touches[0];
                                 v(t.clientX, t.clientY);
                             },
                             a = () => {
-                                (m(!1), e());
+                                (d && (q.current = null, m(!1), e()));
                             },
                             l = () => {
-                                (m(!1), e());
+                                (d && (q.current = null, m(!1), e()));
                             };
                         return (
                             document.addEventListener("mousedown", t),
@@ -1116,12 +1148,20 @@
                                 : s.getContext("2d", { willReadFrequently: !0 });
                     if (s && a) {
                         let l = s.getBoundingClientRect(),
-                            r = e - l.left + 16,
-                            n = t - l.top + 16;
-                        ((a.globalCompositeOperation = "destination-out"),
+                            r = s.width / l.width,
+                            n = (e - l.left) * r,
+                            i = (t - l.top) * r,
+                            o = q.current || { x: n, y: i };
+                        ((s.dataset.scratched = "1"),
+                            (a.globalCompositeOperation = "destination-out"),
+                            (a.strokeStyle = "#000"),
+                            (a.lineCap = "round"),
+                            (a.lineWidth = 44 * r),
                             a.beginPath(),
-                            a.arc(r, n, 15, 0, 2 * Math.PI),
-                            a.fill());
+                            a.moveTo(o.x, o.y),
+                            a.lineTo(n + 0.01, i),
+                            a.stroke(),
+                            (q.current = { x: n, y: i }));
                     }
                 };
                 return (0, a.jsxs)(f.P.div, {
@@ -1129,15 +1169,17 @@
                     style: {
                         width: t,
                         height: s,
-                        cursor: "url('images/cursor.svg'), auto",
+                        cursor: "url('images/cursor.svg') 17 20, grab",
                     },
                     animate: p,
                     children: [
                         (0, a.jsx)("canvas", {
                             ref: c,
-                            width: t,
-                            height: s,
+                            width: 2 * t,
+                            height: 2 * s,
+                            style: { width: t, height: s, touchAction: "none", transition: "opacity .4s" },
                             className: "z-10 absolute left-0 top-0 rounded-lg",
+                            onPointerDown: (e) => e.stopPropagation(),
                             onMouseDown: () => m(!0),
                             onTouchStart: () => m(!0),
                         }),
@@ -2284,9 +2326,9 @@
                                                 "select-none w-fit h-fit relative col-start-7 row-start-7 rotate-[8deg] left-[240px] bottom-[120px]",
                                             children: (0, a.jsx)(A.Y, {
                                                 albumCover: "images/image_89.png",
-                                                albumTitle: "Malak Nidi",
+                                                albumTitle: "Malak Nidi Mal Godak Meda",
                                                 artist: "Senanga Dissanayake & WAYO",
-                                                musicFile: "about-me/songs/door-open.mp3",
+                                                musicFile: "sounds/malak-nidi.mp3",
                                                 size: "md",
                                             }),
                                         }),

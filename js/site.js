@@ -117,3 +117,31 @@
   var n = 0, t = setInterval(function () { if ((fit() && ++n > 6) || n++ > 60) clearInterval(t); }, 250);
   window.addEventListener("resize", fit);
 })();
+
+/* Small copyright line on the left edge of both pages. */
+(function () {
+  "use strict";
+  var n = 0, t = setInterval(add, 300);
+  function add() {
+    if (n++ > 40) clearInterval(t);
+    if (!document.body || document.readyState === "loading" || document.querySelector(".imad-mark")) return;
+    var p = document.createElement("p");
+    p.className = "imad-mark";
+    p.textContent = "\u00A9 Imad\u2122";
+    document.body.appendChild(p);
+  }
+})();
+
+/* Moving the board by holding an album or a book must not count as a click on it. */
+(function () {
+  "use strict";
+  var from = null, moved = false;
+  window.addEventListener("pointerdown", function (e) { from = { x: e.clientX, y: e.clientY }; moved = false; }, true);
+  window.addEventListener("pointermove", function (e) {
+    if (from && Math.abs(e.clientX - from.x) + Math.abs(e.clientY - from.y) > 10) moved = true;
+  }, true);
+  window.addEventListener("click", function (e) {
+    if (moved && e.detail && !e.target.closest("canvas, button, input, video, dialog")) { e.preventDefault(); e.stopPropagation(); }
+    from = null; moved = false;
+  }, true);
+})();

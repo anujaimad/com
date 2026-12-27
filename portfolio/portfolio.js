@@ -232,8 +232,6 @@
   // ----- board: drag to move, like the home page -----
   var vp = $("viewport"), drag = null;
   function centre() { vp.scrollLeft = (vp.scrollWidth - vp.clientWidth) / 2; }
-  centre();
-  window.addEventListener("resize", centre);
   vp.focus({ preventScroll: true });
   vp.addEventListener("pointerdown", function (e) {
     if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest(".content")) return;
@@ -257,7 +255,7 @@
     root.classList.toggle("muted-audio", !on);
     $("audio").setAttribute("aria-pressed", String(!on));
     document.querySelectorAll("video").forEach(function (v) { v.muted = !on; });
-    tell(on ? "unMute" : "mute");
+    music.muted = !on;
   }
   sound.onChange(showSound);
   $("theme").addEventListener("click", function () {
@@ -298,44 +296,36 @@
   });
 
   // ----- albums: click to play, click again to stop, like the home page -----
-  // The songs come from their official YouTube uploads (data-yt).
-  var song = null, player = $("player"), YT = "https://www.youtube-nocookie.com";
-  function tell(func) {
-    var f = player.querySelector("iframe");
-    if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: [] }), YT);
-  }
+  // Each album names its file in data-song (sounds/).
+  var song = null, music = new Audio();
+  music.preload = "none";
   function stopSong() {
     if (!song) return;
     song.classList.remove("playing");
+    song.setAttribute("aria-pressed", "false");
     song = null;
-    $("pl-frame").textContent = "";
-    player.hidden = true;
+    music.pause();
   }
+  music.addEventListener("ended", stopSong);
+  music.addEventListener("error", stopSong);
   document.querySelectorAll(".album").forEach(function (el) {
     var at = null;
+    el.setAttribute("aria-pressed", "false");
     function toggle() {
       var same = song === el;
       stopSong();
-      if (playing) playing.pause();
       if (same) return;
+      if (playing) playing.pause();
       song = el;
       el.classList.add("playing");
-      $("pl-title").textContent = el.dataset.album;
-      $("pl-artist").textContent = el.dataset.artist;
-      var f = h("iframe", { title: el.dataset.album, allow: "autoplay; encrypted-media", referrerpolicy: "strict-origin-when-cross-origin",
-        src: YT + "/embed/" + el.dataset.yt + "?autoplay=1&playsinline=1&rel=0&enablejsapi=1&mute=" + (sound.get() ? 0 : 1) + (/^http/.test(location.origin) ? "&origin=" + encodeURIComponent(location.origin) : "") });
-      f.addEventListener("load", function () { f.contentWindow.postMessage(JSON.stringify({ event: "listening" }), YT); });
-      $("pl-frame").appendChild(f);
-      player.hidden = false;
+      el.setAttribute("aria-pressed", "true");
+      music.src = el.dataset.song;
+      music.muted = !sound.get();
+      music.play().catch(function (e) { if (e.name !== "AbortError") stopSong(); });
     }
     el.addEventListener("pointerdown", function (e) { at = { x: e.clientX, y: e.clientY }; });
     el.addEventListener("click", function (e) { if (!at || Math.abs(e.clientX - at.x) + Math.abs(e.clientY - at.y) < 8) toggle(); });
     el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
-  });
-  $("pl-stop").addEventListener("click", stopSong);
-  window.addEventListener("message", function (e) {
-    if (e.origin !== YT || !song) return;
-    try { var m = JSON.parse(e.data); if (m.info && m.info.playerState === 0) stopSong(); } catch (x) {}
   });
 
   data = window.PORTFOLIO;
@@ -348,33 +338,25 @@
   renderLogos(data.worked_with);
   var startId = location.hash.slice(1);
   if (data.projects.some(function (p) { return p.id === startId; })) openProject(startId, false);
-  // ----- phones and small tablets: the objects sit between the project boxes -----
-  var small = window.matchMedia("(max-width: 860px)"), holder = document.querySelector(".items"), things = [].slice.call(holder.children);
+  // ----- phones and small tablets: the same board around the page, like home -----
+  // The boxes are narrower and the page is longer there, so the objects move in and spread down with it.
+  var small = window.matchMedia("(max-width: 860px)"), board = document.querySelector(".board"), content = document.querySelector(".content");
+  var DESK_HALF = 380, DESK_HEIGHT = 4645, things = [].slice.call(document.querySelectorAll(".items > .item")).map(function (n) {
+    return { n: n, l: parseFloat(n.style.left), t: parseFloat(n.style.top), w: parseFloat(n.style.width) };
+  });
   function place() {
-    document.querySelectorAll(".strip").forEach(function (n) { n.remove(); });
-    things.forEach(function (n) { holder.appendChild(n); });
-    if (!small.matches) { centre(); return; }
-    var kind = function (n) { return n.classList.contains("album") ? 0 : n.innerHTML.indexOf("small/photo") > 0 ? 1 : n.innerHTML.indexOf("Book Cover") > 0 ? 2 : 3; };
-    var groups = [[], [], [], []], gaps = [].slice.call(grid.children), turn = 0;
-    things.forEach(function (n) { groups[kind(n)].push(n); });
-    // two or three different things in every gap; the seed keeps it the same on every visit
-    var seed = 7, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    gaps.forEach(function (row, i) {
-      var strip = h("div", { class: "strip", "aria-hidden": "true" }), n = Math.ceil(things.length / gaps.length), picked = [], tries = 0;
-      while (picked.length < n && tries++ < 12) {
-        var g = groups[(turn++ * 3 + i) % 4];
-        if (g.length) picked.push(g.shift());
-      }
-      picked.forEach(function (t, k) {
-        var cell = h("div", { class: "cell" });
-        cell.style.transform = "translate(" + Math.round(rnd() * 16 - 8) + "px," + Math.round(rnd() * 44 - 22) + "px)";
-        cell.appendChild(t);
-        strip.appendChild(cell);
-      });
-      row.insertAdjacentElement("afterend", strip);
+    var on = small.matches, shift = on ? DESK_HALF - content.offsetWidth / 2 : 0, k = on ? content.offsetHeight / DESK_HEIGHT : 1;
+    board.style.width = on ? 3200 - 2 * shift + "px" : "";
+    things.forEach(function (o) {
+      var right = o.l + o.w / 2 > 1600;
+      o.n.style.left = o.l + (right ? -shift : shift) + "px";
+      o.n.style.top = Math.round(o.t * k) + "px";
     });
   }
-  small.addEventListener("change", place);
-  place();
+  var width = 0;
+  function layout() { place(); if (width !== window.innerWidth) { width = window.innerWidth; centre(); } }
+  layout();
+  window.addEventListener("resize", layout);
+  if ("ResizeObserver" in window) new ResizeObserver(place).observe(content);
   showSound();
 })();

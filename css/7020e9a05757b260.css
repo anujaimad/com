@@ -3924,3 +3924,18 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 html[data-shield] body > *, html[data-shield] dialog { filter: blur(26px) !important }
 @media print { html, body { display: none !important } }
 @media (max-width: 860px) { .orchestration.grid > .orchestration { translate: var(--home-side, 0px) var(--home-shift, 0px); scale: var(--home-scale, 1) } .orchestration.grid > .orchestration .tabular { white-space: nowrap } }
+@keyframes play-left { from { transform: translateX(0) } to { transform: translateX(-25%) } }
+.scrolling-text-top, .scrolling-text-bottom { width: max-content !important; animation: play-left 9s linear infinite; pointer-events: none }
+.scrolling-text-bottom { animation-direction: reverse }
+@property --lx { syntax: "<percentage>"; inherits: true; initial-value: 50% }
+@property --ly { syntax: "<percentage>"; inherits: true; initial-value: 45% }
+@property --lr { syntax: "<length>"; inherits: true; initial-value: 0px }
+.logo-card { --lr: 0px; cursor: crosshair; transition: --lr .35s cubic-bezier(.2,.8,.2,1) }
+.logo-card.lens-on { --lr: 78px }
+.logo-card .logo-solid { -webkit-mask: radial-gradient(circle at var(--lx) var(--ly), transparent calc(var(--lr) - 1px), #000 var(--lr)); mask: radial-gradient(circle at var(--lx) var(--ly), transparent calc(var(--lr) - 1px), #000 var(--lr)) }
+.logo-card .logo-xray { -webkit-mask: radial-gradient(circle at var(--lx) var(--ly), #000 calc(var(--lr) - 1px), transparent var(--lr)); mask: radial-gradient(circle at var(--lx) var(--ly), #000 calc(var(--lr) - 1px), transparent var(--lr)) }
+@media (hover: none) { @keyframes lens { 0%, 100% { --lx: 30%; --ly: 68% } 35% { --lx: 52%; --ly: 36% } 70% { --lx: 66%; --ly: 66% } } .logo-card:not(.lens-on) { --lr: 64px; animation: lens 9s ease-in-out infinite } }
+.imad-mark { position: fixed; left: 7px; top: 50%; z-index: 40; margin: 0; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg); font: 400 10px/12px var(--font-sohne), sans-serif; letter-spacing: .3px; color: rgba(255,255,255,.55); pointer-events: none; user-select: none; -webkit-user-select: none }
+@media (max-width: 640px) { .imad-mark { left: 1px; font-size: 9px; line-height: 11px } }
+@media (prefers-reduced-motion: reduce) { .scrolling-text-top, .scrolling-text-bottom, .logo-card { animation: none !important } }
+.scrolling-text-top span, .scrolling-text-bottom span { white-space: pre }
