@@ -159,3 +159,24 @@
     from = null; moved = false;
   }, true);
 })();
+
+/* Phones have no pointer to hover with: a tap opens a book, a second tap or a tap elsewhere closes it. */
+(function () {
+  "use strict";
+  if (!window.matchMedia("(pointer: coarse)").matches) return;
+  var open = null, BOOK = '[class*="transform-style:preserve-3d"]';
+  function close(b) {
+    b.classList.remove("book-open");
+    setTimeout(function () { if (b !== open) b.classList.remove("book-3d"); }, 460);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(BOOK), was = open;
+    open = null;
+    if (was) close(was);
+    if (!b || b === was) return;
+    open = b;
+    b.classList.add("book-3d");
+    b.getBoundingClientRect(); // let the flat 3D pose be drawn first, so it turns instead of jumping
+    b.classList.add("book-open");
+  });
+})();
