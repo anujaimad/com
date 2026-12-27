@@ -249,6 +249,44 @@
                                 () => { window.removeEventListener("resize", t); window.removeEventListener("pointerup", s); window.removeEventListener("pointercancel", s); }
                             );
                         }, [r, v, b]),
+                        (0, l.useEffect)(() => {
+                            // phones: when the board comes to rest with the card only a little off, it glides back so the card sits straight (same as Projects)
+                            if (!COARSE) return;
+                            let fingers = 0, timer = 0, frame = 0,
+                                stop = () => { clearTimeout(timer); cancelAnimationFrame(frame); },
+                                settle = () => { clearTimeout(timer); timer = setTimeout(align, 160); },
+                                align = () => {
+                                    let card = document.querySelector(".orchestration.grid > .orchestration"), W = window.innerWidth, H = window.innerHeight;
+                                    if (fingers || !card || W > 860) return;
+                                    let box = card.getBoundingClientRect(), x = v.get(), y = b.get();
+                                    if (box.bottom < 0.25 * H || box.top > 0.75 * H) return;
+                                    let dx = Math.abs(x) < 0.34 * W ? x : 0,
+                                        // a card taller than the screen must stay where it was dragged to, so its lower part can be read
+                                        dy = box.height <= H - 100 && Math.abs(y) < 0.18 * H ? y : 0;
+                                    if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1) return;
+                                    let t0 = 0, time = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 380,
+                                        step = (now) => {
+                                            t0 = t0 || now;
+                                            let k = Math.min(1, (now - t0) / time), e = Math.pow(1 - k, 3);
+                                            (dx && v.set(k < 1 ? dx * e : 0), dy && b.set(k < 1 ? dy * e : 0));
+                                            clearTimeout(timer);
+                                            k < 1 && (frame = requestAnimationFrame(step));
+                                        };
+                                    (v.stop(), b.stop(), (frame = requestAnimationFrame(step)));
+                                },
+                                down = (e) => { fingers = e.touches.length; stop(); },
+                                up = (e) => { fingers = e.touches.length; settle(); },
+                                offX = v.on("change", settle), offY = b.on("change", settle);
+                            window.addEventListener("touchstart", down, { capture: !0, passive: !0 });
+                            window.addEventListener("touchend", up, { capture: !0, passive: !0 });
+                            window.addEventListener("touchcancel", up, { capture: !0, passive: !0 });
+                            return () => {
+                                (stop(), offX(), offY());
+                                window.removeEventListener("touchstart", down, !0);
+                                window.removeEventListener("touchend", up, !0);
+                                window.removeEventListener("touchcancel", up, !0);
+                            };
+                        }, [v, b]),
                         (0, l.useImperativeHandle)(t, () => ({
                         startDrag: (e) => {
                             h.start(e);
