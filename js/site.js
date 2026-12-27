@@ -167,7 +167,7 @@
   var open = null, BOOK = '[class*="transform-style:preserve-3d"]';
   function close(b) {
     b.classList.remove("book-open");
-    setTimeout(function () { if (b !== open) b.classList.remove("book-3d"); }, 460);
+    setTimeout(function () { if (b !== open) b.classList.remove("book-3d"); }, 320);
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(BOOK), was = open;

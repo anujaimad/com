@@ -911,48 +911,6 @@
                     ],
                 });
             };
-            // Under the silver there is, proudly, nothing. Every tap finds a little less.
-            let NOTHING = [
-                ["There is", "nothing", "here."],
-                ["Still", "nothing.", ""],
-                ["You really", "looked again?", ""],
-                ["100% pure,", "premium nothing.", ""],
-                ["Nothing,", "designed by Imad.", ""],
-                ["Even the wizard", "is confused.", ""],
-                ["Fine.", "Hide it again.", ""],
-            ];
-            function Nothing() {
-                let [e, t] = (0, l.useState)(0),
-                    [s, r] = (0, l.useState)(!1),
-                    [n, i] = (0, l.useState)(0),
-                    o = NOTHING[n],
-                    c = (0, l.useCallback)(() => r(!0), []),
-                    d = () => {
-                        s && (n < NOTHING.length - 1 ? i(n + 1) : (i(0), r(!1), t(e + 1)));
-                    };
-                return (0, a.jsx)(
-                    R,
-                    {
-                        width: 360,
-                        height: 360,
-                        onComplete: c,
-                        children: (0, a.jsxs)("div", {
-                            className: "nothing",
-                            role: "button",
-                            tabIndex: s ? 0 : -1,
-                            onPointerDown: (e) => e.stopPropagation(),
-                            onClick: d,
-                            onKeyDown: (e) => { ("Enter" === e.key || " " === e.key) && (e.preventDefault(), d()); },
-                            children: [
-                                (0, a.jsxs)("p", { className: "nothing-line", "aria-live": "polite", children: [o[0], (0, a.jsx)("em", { children: o[1] }), o[2]] }, n),
-                                (0, a.jsxs)("p", { className: "nothing-foot", children: [(0, a.jsx)("span", { children: "Things found: 0" }), s && (0, a.jsx)("span", { className: "nothing-tap", children: n < NOTHING.length - 1 ? "Tap to keep looking" : "Tap to cover it up" })] }),
-                                (0, a.jsx)("img", { src: "images/chess-poster.svg", alt: "", draggable: !1, className: "nothing-wizard", style: { transform: "rotate(" + [-8, 10, -16, 6, -4, 190, 14][n] + "deg)" } }),
-                            ],
-                        }),
-                    },
-                    e,
-                );
-            }
             function F() {
                 let e = (0, l.useRef)(null),
                     t = (0, l.useRef)(!1);
@@ -1831,7 +1789,69 @@
                                             className:
                                                 "select-none w-fit h-fit relative col-start-6 rounded-lg row-start-2 top-[80px] left-[130px]",
                                             "data-no-drag": !0,
-                                            children: (0, a.jsx)(Nothing, {}),
+                                            children: (0, a.jsx)(R, {
+                                                width: 360,
+                                                height: 360,
+                                                children: (0, a.jsxs)("div", {
+                                                    onPointerDown: (e) => e.stopPropagation(),
+                                                    
+                                                    className:
+                                                        "group relative w-full h-full rounded-lg bg-black flex flex-col gap-4 items-center justify-center overflow-hidden",
+                                                    children: [
+                                                        (0, a.jsx)(r.default, {
+                                                            unoptimized: !0,
+                                                            draggable: "false",
+                                                            className: "rounded-lg absolute bottom-0 left-0",
+                                                            unoptimized: !0,
+                                                            src: "images/background.svg",
+                                                            width: 360,
+                                                            height: 360,
+                                                            alt: "Horse",
+                                                        }),
+                                                        (0, a.jsx)("div", {
+                                                            className:
+                                                                "scrolling-text-top absolute top-4 w-[400%] flex",
+                                                            children: (0, a.jsx)("span", {
+                                                                className:
+                                                                    "text-[110px] text-white font-bold whitespace-nowrap",
+                                                                children:
+                                                                    "NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING ",
+                                                            }),
+                                                        }),
+                                                        (0, a.jsx)("div", {
+                                                            className:
+                                                                "scrolling-text-bottom absolute bottom-4 w-[400%] flex",
+                                                            children: (0, a.jsx)("span", {
+                                                                className:
+                                                                    "text-[110px] text-white font-bold whitespace-nowrap rotate-180",
+                                                                children:
+                                                                    "NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING ",
+                                                            }),
+                                                        }),
+                                                        (0, a.jsx)(r.default, {
+                                                            unoptimized: !0,
+                                                            draggable: "false",
+                                                            className: " rounded-lg absolute top-0 left-0",
+                                                            unoptimized: !0,
+                                                            src: "images/chess-poster.svg",
+                                                            width: 177,
+                                                            height: 172,
+                                                            alt: "",
+                                                        }),
+                                                        (0, a.jsx)(r.default, {
+                                                            unoptimized: !0,
+                                                            draggable: "false",
+                                                            className:
+                                                                " rounded-lg absolute bottom-0 right-0",
+                                                            unoptimized: !0,
+                                                            src: "images/king-chess-poster.svg",
+                                                            width: 224,
+                                                            height: 233,
+                                                            alt: "",
+                                                        }),
+                                                    ],
+                                                }),
+                                            }),
                                         }),
                                         (0, a.jsx)("div", {
                                             style: { "--stagger": 20 },
